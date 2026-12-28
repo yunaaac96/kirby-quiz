@@ -5,13 +5,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>草莓狂熱盃隨機挑戰</title>
-<meta name="claude:search" content="星之卡比主題的隨機問答遊戲，100 題分成二選一、快問快答、聽歌猜曲、百科知識與線索猜猜看五類。玩家選擇單人或二到四隊、題型與題數，分組時可搶答或輪流，系統隨機抽題、倒數並自動計分，結束後可回顧答錯的題目。畫面是粉紅草莓蛋糕風格。又稱 Kirby trivia quiz、派對團康、隨機題庫。">
-<meta name="description" content="100 題星之卡比問答：聽歌猜曲、線索猜猜看、快問快答。手機打開就能玩，單人或 2～4 隊搶答都可以！">
+<meta name="claude:search" content="星之卡比主題的隨機問答遊戲，120 題分成二選一、快問快答、聽歌猜曲、百科知識與線索猜猜看五類。玩家選擇單人或二到四隊、題型與題數，分組時可搶答或輪流，系統隨機抽題、倒數並自動計分，結束後可回顧答錯的題目。畫面是粉紅草莓蛋糕風格。又稱 Kirby trivia quiz、派對團康、隨機題庫。">
+<meta name="description" content="120 題星之卡比問答：聽歌猜曲、線索猜猜看、快問快答。手機打開就能玩，單人或 2～4 隊搶答都可以！">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:url" content="https://yunaaac96.github.io/kirby-quiz/">
 <meta property="og:title" content="草莓狂熱盃隨機挑戰">
-<meta property="og:description" content="100 題星之卡比問答：聽歌猜曲、線索猜猜看、快問快答。手機打開就能玩，單人或 2～4 隊搶答都可以！">
+<meta property="og:description" content="120 題星之卡比問答：聽歌猜曲、線索猜猜看、快問快答。手機打開就能玩，單人或 2～4 隊搶答都可以！">
 <meta property="og:image" content="https://yunaaac96.github.io/kirby-quiz/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -54,10 +54,11 @@ legend{font-weight:900;padding:0;margin-bottom:8px}
 .opts button{padding-inline:8px}#cats button{padding-inline:14px}
 [aria-pressed=true]{background:var(--ink);color:var(--card)}
 #credit{font-size:14px;text-align:center;margin:18px 0 0}#credit a{color:inherit}
+#fresh{width:100%;margin-top:10px;background:none;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
 #note{font-size:14px;margin:10px 0 0;text-align:center}
 </style>
 <section id="home">
-<header><h1>草莓狂熱盃隨機挑戰</h1><p>100 題隨機抽，選項順序也會打散</p></header>
+<header><h1>草莓狂熱盃隨機挑戰</h1><p>120 題隨機抽，選項順序也會打散</p></header>
 <svg id="cake" viewBox="0 0 640 270" role="img" aria-label="一座擺滿草莓的鮮奶油蛋糕">
 <circle cx="110" cy="76" r="34" fill="#fff" opacity=".28"/><circle cx="548" cy="60" r="46" fill="#fff" opacity=".22"/><circle cx="600" cy="150" r="18" fill="#fff" opacity=".3"/><circle cx="52" cy="160" r="20" fill="#fff" opacity=".25"/>
 <ellipse cx="320" cy="250" rx="262" ry="20" fill="#b01236" opacity=".35"/><ellipse cx="320" cy="240" rx="250" ry="20" fill="#fff"/><ellipse cx="320" cy="236" rx="214" ry="13" fill="#ffd3da"/>
@@ -74,7 +75,7 @@ legend{font-weight:900;padding:0;margin-bottom:8px}
 <fieldset><legend id="cl">題數</legend><div class="opts" id="count"></div></fieldset>
 <fieldset><legend>每題限時</legend><div class="opts" id="limit"></div></fieldset>
 <fieldset><legend>聲音</legend><div class="opts snd"><button data-snd="music"></button><button data-snd="sfx"></button></div></fieldset>
-<button class="go r" id="start">開始抽題</button><p id="note" role="status"></p>
+<button class="go r" id="start">開始抽題</button><button id="fresh">只玩新增的 20 題聽歌題</button><p id="note" role="status"></p>
 </div>
 <p id="credit">部分題目改編自<a href="https://dcard-kirby-event-2026.netlify.app/" target="_blank" rel="noopener">卡比咖啡廳冬日祭投影片</a>，百科知識題參考維基百科，聽歌題由 YouTube 播放，背景音樂為原創。<br>非官方粉絲作品，與任天堂及 HAL 研究所無關。</p>
 </section>
@@ -198,7 +199,34 @@ const BGM=[
 ['高階','最終魔王「菲克特·艾菲里斯」史詩決戰曲。',['Two Planets Approach the Roche Limit','fl','總有一天雙星會到達洛希極限'],['Diadem, Destruction, Deliverance','wii','王冠、破滅、救贖'],['Arena Showdown','ss','競技場之戰'],['Last Friends','sa','最後的朋友們']],
 ['高階','集齊全部水晶碎片後才能挑戰的真最終魔王決戰曲。',['0² Battle','k64','VS.零二'],['Morpho Knight','fl','審判的夢蝶：冥蝶騎士'],['VS. Star Dream','pr','VS.星之夢'],['Ultra-Super Boss Battle','wii','超級魔王之戰']],
 ['難題','第四大陸「冬日角」的關卡曲。',['Northeast Frost Street','fl','北邊的白色街道'],['Shiver Star','k64','冰凍之星'],['White Wafers','wii','霧白望雪'],['Air Ride: Frozen Hillside','air','馭天飛行模式：冰封天地']],
-['壓軸','卡比 64 第五大關的工廠關卡曲。',['Studying the Factory','k64','工廠參觀'],['Techno Factory','wii','科技工廠'],['Industrial Laboratory','pr','工業研究所'],['Burning, Churning Power Plant','fl','熊熊燃燒的發電廠']]];
+['壓軸','卡比 64 第五大關的工廠關卡曲。',['Studying the Factory','k64','工廠參觀'],['Techno Factory','wii','科技工廠'],['Industrial Laboratory','pr','工業研究所'],['Burning, Churning Power Plant','fl','熊熊燃燒的發電廠']],
+/* 以下沒有列出錯誤選項，每次從其他曲目隨機抽，四個選項都來自不同作品 */
+["初階", "", ["Peanut Plains", "ss", "花生平原"]],
+["中階", "", ["Sky Tower", "wii", "天空塔"]],
+["初階", "與魔嚕酷的決戰曲。", ["Vs. Marx", "ss", "VS.魔嚕酷"]],
+["高階", "頭目「奇蹟物質」的戰鬥曲。", ["Miracle Matter", "k64", "奇蹟物質"]],
+["中階", "", ["Butter Building", "adv", "黃油大廈"]],
+["中階", "", ["Friendly Field", "sa", "友誼原野"]],
+["難題", "", ["Fatal Error", "pr", "致命錯誤"]],
+["高階", "頭目「冥蝶騎士」的戰鬥曲。", ["Morpho Knight", "fl", "審判的夢蝶：冥蝶騎士"]],
+["中階", "", ["Shiver Star", "k64", "冰凍之星"]],
+["中階", "", ["Rock Star", "k64", "岩石之星"]],
+["高階", "", ["Boarding the Halberd", "ss", "戰艦神戟：甲板"]],
+["中階", "遊樂園區域的關卡曲。", ["Welcome to Wondaria", "fl", "歡迎來到奇幻樂園"]],
+["初階", "帝帝帝大王的招牌主題曲。", ["King Dedede's Theme", "ss", "帝帝帝大王主題曲"]],
+["中階", "冰天雪地的賽道曲。", ["Air Ride: Frozen Hillside", "air", "馭天飛行模式：冰封天地"]],
+["中階", "", ["Air Ride: Fantasy Meadows", "air", "馭天飛行模式：巨木綠野"]],
+["高階", "", ["Another Dimension", "wii", "異次元空間"]],
+["高階", "與「星之夢」的決戰曲。", ["VS. Star Dream", "pr", "VS.星之夢"]],
+["高階", "", ["Revenge of the Enemy", "td", "宿敵的復仇"]],
+["難題", "", ["Burning, Churning Power Plant", "fl", "熊熊燃燒的發電廠"]],
+["中階", "", ["Quiet Forest", "k64", "寂靜之森"]]];
+const SONGS=[...new Map(BGM.flatMap(d=>d.slice(2)).map(s=>[s[0],s])).values()];
+function others(s){
+  const used=new Set([s[1]]),out=[],kin=/Dedede/;
+  for(const x of mix(SONGS)){if(used.has(x[1])||kin.test(s[0])&&kin.test(x[0]))continue;used.add(x[1]);out.push(x);if(out.length===3)break}
+  return out;
+}
 /* 維基百科題：[題目, 正解, [三個錯誤選項], 補充, 出處 s=Kirby (series) c=Kirby (character)] */
 const WIKI=[
 ['卡比是由哪一位遊戲製作人創造的？','櫻井政博',['宮本茂','岩田聰','熊崎信也'],'他當時任職於 HAL 研究所。','c'],
@@ -272,6 +300,7 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ran
 const TC=['#c2255c','#a84c08','#2456b8','#5b3fb5'],ANSWER=10; /* 搶到後的作答秒數 */
 let P={music:true,sfx:true,teams:1,mode:'buzz',names:'',squad:[],cats:['side','quiz','bgm','wiki','clue'],count:10,limit:30,seen:[]},S={view:'home'},tick=0;
 try{Object.assign(P,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(P.count===100)P.count=999; /* 舊版的「全部」 */
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 
 /* 聲音：全部用 Web Audio 即時合成的原創旋律，沒有音檔 */
@@ -338,7 +367,7 @@ function make(id){
   if(c==='clue')return{...o,q:'這是誰，或是什麼？',a:d.a,clues:d.clues,why:'',opts:mix([d.a,...mix(d.from).slice(0,3)]).map(t=>[t])};
   const s=d[2],why=`${s[2]}（${s[0]}）出自${G[s[1]]}。${d[1]}`;
   return{...o,lv:d[0],why,q:'聽聽看，這是哪一首曲子？',a:s[2],song:n+1,
-    opts:mix(d.slice(2)).map(x=>[x[2],`${x[0]}　${G[x[1]]}`])};
+    opts:mix(d.length>3?d.slice(2):[s,...others(s)]).map(x=>[x[2],`${x[0]}　${G[x[1]]}`])};
 }
 const share=()=>P.teams>1&&P.mode==='turn'?P.teams:1;/* 輪流時題數按隊伍分，搶答時全部隊伍共用 */
 const per=()=>Math.min(P.count,Math.floor(ids().length/share()));
@@ -352,11 +381,11 @@ function home(){
   $('mf').hidden=P.teams<2;
   pick('mode',[['buzz','搶答','先按先答，答錯換別隊'],['turn','輪流','每隊輪流答自己的題']],v=>P.mode===v,v=>P.mode=v);
   pick('cats',Object.entries(CATS).map(([k,c])=>[k,c[0],`${c[2].length} 題，${k==='clue'?'最高':'每題'} ${c[1]} 分`]),v=>P.cats.includes(v),v=>{P.cats=P.cats.includes(v)?P.cats.filter(x=>x!==v):[...P.cats,v]});
-  pick('count',[[5,'5 題'],[10,'10 題'],[20,'20 題'],[100,'全部']],v=>P.count==v,v=>P.count=+v);
+  pick('count',[[5,'5 題'],[10,'10 題'],[20,'20 題'],[999,'全部']],v=>P.count==v,v=>P.count=+v);
   pick('limit',[[10,'10 秒'],[20,'20 秒'],[30,'30 秒'],[0,'不限時']],v=>P.limit==v,v=>P.limit=+v);
   $('cl').textContent=share()>1?'每隊題數':'題數';
   const n=per();$('start').disabled=!n;
-  $('note').textContent=!P.cats.length?'請至少選一種題型':n<P.count&&P.count<100?`所選題庫不夠，這局會是${share()>1?'每隊':''} ${n} 題`:P.count===100?`這局${share()>1?'每隊':'共'} ${n} 題`:'';
+  $('note').textContent=!P.cats.length?'請至少選一種題型':n<P.count&&P.count<999?`所選題庫不夠，這局會是${share()>1?'每隊':''} ${n} 題`:P.count===999?`這局${share()>1?'每隊':'共'} ${n} 題`:'';
 }
 /* 分隊：名字打散後依序發到各隊，人數最多差 1 */
 const people=()=>[...new Set($('names').value.split(/[\n,，、]+/).map(x=>x.trim()).filter(Boolean))];
@@ -371,15 +400,17 @@ function squad(){
 $('names').oninput=()=>{P.names=$('names').value;P.squad=[];save();squad()};
 $('draw').onclick=()=>{const g=Array.from({length:P.teams},()=>[]),o=mix(g.map((_,i)=>i));mix(people()).forEach((x,i)=>g[o[i%P.teams]].push(x));P.squad=g;save();squad()};
 $('sback').onclick=()=>{S={view:'home'};show();scrollTo(0,0)};
+/* 最近一次新增的題目，之後補題時改這裡和按鈕文字 */
+const FRESH=Array.from({length:20},(_,i)=>'bgm'+(i+20));let only=false;
 function begin(){
-  const n=per()*share(),pool=deal();
+  const pool=only?mix(FRESH):deal(),n=only?FRESH.length-FRESH.length%share():per()*share();
   S={view:'play',teams:P.teams,buzz:P.teams>1&&P.mode==='buzz',limit:P.limit,list:pool.slice(0,n),rest:pool.slice(n),i:0,score:Array(P.teams).fill(0),log:[]};next();
 }
 function next(){
   if(S.i>=S.list.length){S.view='end';fx('end');return show()}
   S.cur=make(S.list[S.i]);S.done=null;S.shown=1;S.who=null;S.out=[];S.bad=[];S.left=S.limit;
   P.seen=[...P.seen.filter(x=>x!==S.cur.id),S.cur.id];
-  if(ids().every(x=>P.seen.includes(x)))P.seen=[S.cur.id];
+  if(!only&&ids().every(x=>P.seen.includes(x)))P.seen=[S.cur.id];
   save();show();$('qc').classList.remove('pop');void $('qc').offsetWidth;$('qc').classList.add('pop');scrollTo(0,0);
 }
 function finish(v,t){
@@ -408,7 +439,8 @@ function clock(){
   tick=setInterval(()=>{const n=Date.now(),was=Math.ceil(S[k]);S[k]=Math.max(0,S[k]-(n-last)/1000);last=n;paint();if(Math.ceil(S[k])<was&&S[k]>0&&S[k]<=5)fx('tick');if(!S[k]){clearInterval(tick);answer(null)}},100);
 }
 /* 每首歌的 YouTube 影片編號，第一個不能播就換下一個 */
-const TUBE=['twPSaCABakA KRRUzIggjyw','HUAy4LBjdHU pRVNuZnO3h8','v-aYCe9D7jo Se1uh3PS78Y','Uf4Tm8UEcvw EZ2XwjMi0Iw','p0BC050QG-Y 7Nli7kdhWHg','QfPfwbTteNE eDA__URrjs0','h2Ec6u_g3zM IZ1kYYOhTzU','-0uZEUjfz_8 gvdZ4_CQt5g','8HbSnNf86nI BYgRzVnRGRk','_JhkK_SdDig 6Y1Sv_PSKgc','o-298bHrU54 m7_132gN3ls','Y0X0LIRlt_4 CD2VUNjMyiA','hdTyIPkDiow qR_mnGlhS50','L8gtU4KwihA Jv7zfaSFDrI','tK1_m7f1UhA ImxsPtzV5gw','y5l3Zz58264','Paw4n5xmqxQ Oj-guV_WstU','GzUrnDea6_c AOuRO6zjdh8','nlUx8_9gtvc oo3Si7ukL1c','HCIMHn5FEYQ f0BIqgKyrbY'].map(x=>x.split(' '));
+const TUBE=['twPSaCABakA KRRUzIggjyw','HUAy4LBjdHU pRVNuZnO3h8','v-aYCe9D7jo Se1uh3PS78Y','Uf4Tm8UEcvw EZ2XwjMi0Iw','p0BC050QG-Y 7Nli7kdhWHg','QfPfwbTteNE eDA__URrjs0','h2Ec6u_g3zM IZ1kYYOhTzU','-0uZEUjfz_8 gvdZ4_CQt5g','8HbSnNf86nI BYgRzVnRGRk','_JhkK_SdDig 6Y1Sv_PSKgc','o-298bHrU54 m7_132gN3ls','Y0X0LIRlt_4 CD2VUNjMyiA','hdTyIPkDiow qR_mnGlhS50','L8gtU4KwihA Jv7zfaSFDrI','tK1_m7f1UhA ImxsPtzV5gw','y5l3Zz58264','Paw4n5xmqxQ Oj-guV_WstU','GzUrnDea6_c AOuRO6zjdh8','nlUx8_9gtvc oo3Si7ukL1c','HCIMHn5FEYQ f0BIqgKyrbY',
+'UZmXPSt7FeE IsfIoUI0B7g','mngBMaLi5EA vRS-Fjnv_UM','YnfL3tzFx1Y cdCwI8YsgH0','oRJE2SSldXY ljgZAOaytS0','Di09yapYBuY dRD7kU_ADcU','ViVseGmUpt8 oYIJF1nbgTk','suS_C5n3JtM K9-aCVjrtI4','LVMxRnWnSAc PevldIqQpoo','8HoLdtRi9LA EFgPBJPdP4M','QWiztiajOtI pdBa2dknTmg','gSQLl3ENrng','PxchcLqOUZA hKCfagAaIzA','6_7jANpP_EQ djvqr_n7MIo','wpftpnZptDU rz5jFOxMl4o','4LoIULrwHOs jKTuixcZAb8','sIhXwrJ8x-0 pvfyOkWL_X0','h7ha6JMgQwk QB0v0SDHbeg','etbRaJ4R4Us tLKXtkkPxSU','H77rFxIyrl4 RW5IYeigNsU','yCtQR4AdeYg J6CAW0HpCl0'].map(x=>x.split(' '));
 let api,yt=null,now='',turn=0;
 const loadApi=()=>api||=new Promise((ok,no)=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{api=null;no()};document.head.append(s)});
 const say=(a,b)=>{$('vt').textContent=a;$('tip').textContent=b||'這題不計時，可以重複聽。音樂由 YouTube 播放。'};
@@ -466,7 +498,7 @@ function show(){
   clearInterval(tick);for(const v of['home','squad','play','end'])$(v).hidden=v!==S.view;
   ({home,squad,play,end})[S.view]();music();
 }
-$('start').onclick=()=>{if(P.teams<2)return begin();S={view:'squad'};show();scrollTo(0,0)};$('ready').onclick=begin;$('again').onclick=begin;
+const go=x=>{only=x;if(P.teams<2)return begin();S={view:'squad'};show();scrollTo(0,0)};$('start').onclick=()=>go(false);$('fresh').onclick=()=>go(true);$('ready').onclick=begin;$('again').onclick=begin;
 $('back').onclick=()=>{S={view:'home'};show();scrollTo(0,0)};
 $('quit').onclick=()=>{S.view=S.log.length?'end':'home';show();scrollTo(0,0)};
 $('swap').onclick=()=>{S.rest.push(S.list[S.i]);S.list[S.i]=S.rest.shift();next()};

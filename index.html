@@ -65,6 +65,25 @@ legend{font-weight:900;padding:0;margin-bottom:8px}
 </section>
 
 <style>
+#squad{padding-top:22px}#squad h1{font-size:clamp(32px,8vw,44px);text-align:center;margin-bottom:16px}
+#squad label{font-weight:900;display:block}#squad p{margin:4px 0 10px;font-size:14px}
+#names{width:100%;min-height:120px;font:inherit;color:inherit;background:var(--soft);border:0;border-radius:16px;padding:12px 14px;resize:vertical}
+#names::placeholder{color:inherit;opacity:.6}#names:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#draw{width:100%;margin:10px 0 20px;background:none;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+#groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+#groups div{background:var(--t);color:#fff;border-radius:18px;padding:14px;min-height:96px;overflow-wrap:anywhere}#groups h2{font-size:18px;margin-bottom:6px}#groups span{display:block;font-weight:700}#groups small{font-size:14px}
+#squad .go+button{width:100%;margin-top:10px}
+#board small{display:block;font-size:13px;font-weight:500;overflow-wrap:anywhere}
+</style>
+<section id="squad" hidden><h1>先來分隊</h1><div class="card">
+<label for="names">玩家名字</label><p id="nh">一行一位，也可以用逗號或頓號分開。名字只會存在這支裝置上。</p>
+<textarea id="names" aria-describedby="nh" placeholder="例如：&#10;小明&#10;小美&#10;阿德"></textarea>
+<button id="draw">隨機分隊</button>
+<div id="groups" role="status"></div>
+<button class="go r" id="ready">分好了，開始遊戲</button><button id="sback">改設定</button>
+</div></section>
+
+<style>
 #play{padding-top:16px}
 #top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 #score{font-size:26px}
@@ -234,7 +253,7 @@ const $=i=>document.getElementById(i),KEY='berry-cup-1';
 const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const TC=['#c2255c','#a84c08','#2456b8','#5b3fb5'],ANSWER=10; /* 搶到後的作答秒數 */
-let P={teams:1,mode:'buzz',cats:['side','quiz','bgm','wiki','clue'],count:10,limit:30,seen:[]},S={view:'home'},tick=0;
+let P={teams:1,mode:'buzz',names:'',squad:[],cats:['side','quiz','bgm','wiki','clue'],count:10,limit:30,seen:[]},S={view:'home'},tick=0;
 try{Object.assign(P,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 
@@ -268,6 +287,19 @@ function home(){
   const n=per();$('start').disabled=!n;
   $('note').textContent=!P.cats.length?'請至少選一種題型':n<P.count&&P.count<100?`所選題庫不夠，這局會是${share()>1?'每隊':''} ${n} 題`:P.count===100?`這局${share()>1?'每隊':'共'} ${n} 題`:'';
 }
+/* 分隊：名字打散後依序發到各隊，人數最多差 1 */
+const people=()=>[...new Set($('names').value.split(/[\n,，、]+/).map(x=>x.trim()).filter(Boolean))];
+const members=i=>P.squad.length===P.teams?P.squad[i]||[]:[];
+function squad(){
+  if(document.activeElement!==$('names'))$('names').value=P.names;
+  const n=people().length,has=P.squad.length===P.teams&&P.squad.some(x=>x.length);
+  $('draw').disabled=n<P.teams;
+  $('draw').textContent=n<P.teams?`至少輸入 ${P.teams} 位才能抽籤`:has?`重新抽一次（${n} 位）`:`隨機分隊（${n} 位）`;
+  $('groups').innerHTML=TEAMS.slice(0,P.teams).map((t,i)=>`<div style="--t:${TC[i]}"><h2>${t}</h2>${members(i).map(x=>`<span>${esc(x)}</span>`).join('')||'<small>也可以不輸入名字，自己選一隊加入</small>'}</div>`).join('');
+}
+$('names').oninput=()=>{P.names=$('names').value;P.squad=[];save();squad()};
+$('draw').onclick=()=>{const g=Array.from({length:P.teams},()=>[]),o=mix(g.map((_,i)=>i));mix(people()).forEach((x,i)=>g[o[i%P.teams]].push(x));P.squad=g;save();squad()};
+$('sback').onclick=()=>{S={view:'home'};show();scrollTo(0,0)};
 function begin(){
   const n=per()*share(),pool=deal();
   S={view:'play',teams:P.teams,buzz:P.teams>1&&P.mode==='buzz',limit:P.limit,list:pool.slice(0,n),rest:pool.slice(n),i:0,score:Array(P.teams).fill(0),log:[]};next();
@@ -349,7 +381,7 @@ function play(){
   }
   $('why').innerHTML=d?`<h2>${d.ok?`${S.buzz?TEAMS[d.t]:''}答對了，+${c.pts} 分`:S.buzz?S.out.length?'沒有隊伍答對':'時間到，沒有人搶答':d.v===null?'時間到':'答錯了'}</h2>${c.why?`<p>${esc(c.why)}</p>`:''}${c.wiki?`<p><a href="${c.wiki}" target="_blank" rel="noopener">維基百科出處</a></p>`:''}<button class="go r" id="nx">${S.i+1<S.list.length?'抽下一題':'看結果'}</button>`:'';
   $('swap').hidden=!!d||!S.rest.length||S.out.length>0||S.who!==null;
-  $('board').innerHTML=S.teams>1?S.score.map((s,i)=>`<div class="${(S.buzz?d?.ok&&i===d.t||i===S.who:i===t)?'now':''}"><span>${TEAMS[i]}</span><span>${s} 分</span></div>`).join(''):'';
+  $('board').innerHTML=S.teams>1?S.score.map((s,i)=>`<div class="${(S.buzz?d?.ok&&i===d.t||i===S.who:i===t)?'now':''}"><span>${TEAMS[i]}${members(i).length?`<small>${esc(members(i).join('、'))}</small>`:''}</span><span>${s} 分</span></div>`).join(''):'';
   clock();
 }
 function end(){
@@ -360,10 +392,10 @@ function end(){
 }
 function show(){
   if(S.view!=='play')hush();
-  clearInterval(tick);for(const v of['home','play','end'])$(v).hidden=v!==S.view;
-  ({home,play,end})[S.view]();
+  clearInterval(tick);for(const v of['home','squad','play','end'])$(v).hidden=v!==S.view;
+  ({home,squad,play,end})[S.view]();
 }
-$('start').onclick=begin;$('again').onclick=begin;
+$('start').onclick=()=>{if(P.teams<2)return begin();S={view:'squad'};show();scrollTo(0,0)};$('ready').onclick=begin;$('again').onclick=begin;
 $('back').onclick=()=>{S={view:'home'};show();scrollTo(0,0)};
 $('quit').onclick=()=>{S.view=S.log.length?'end':'home';show();scrollTo(0,0)};
 $('swap').onclick=()=>{S.rest.push(S.list[S.i]);S.list[S.i]=S.rest.shift();next()};

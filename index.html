@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>草莓狂熱盃隨機挑戰</title>
+<meta name="claude:search" content="星之卡比主題的隨機問答遊戲，100 題分成二選一、快問快答、聽歌猜曲、百科知識與線索猜猜看五類。玩家選擇單人或二到四隊、題型與題數，系統隨機抽題、倒數並自動計分，結束後可回顧答錯的題目。畫面是粉紅草莓蛋糕風格。又稱 Kirby trivia quiz、派對團康、隨機題庫。">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff9fb0,#471323);--card:light-dark(#fff8e8,#2b0b15);--ink:light-dark(#47201a,#ffeadf);--soft:light-dark(#ffdfe2,#5c1c2f);--red:light-dark(#cf1c42,#ff6d8a);--on:light-dark(#fff,#33070f);--ok:light-dark(#1d7a45,#7fdba0);--oksoft:light-dark(#d3f2dc,#14432a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Noto Sans TC",sans-serif;overflow-x:clip}
+h1,h2,.r{font-family:Huninn,"Noto Sans TC",sans-serif;line-height:1.15;margin:0;font-weight:700}
+main{max-width:760px;margin:auto;padding:0 16px 40px}
+button{font:inherit;font-weight:700;color:inherit;min-height:48px;border:0;border-radius:16px;padding:10px 16px;cursor:pointer;background:var(--soft)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.go{background:var(--red);color:var(--on);font-size:20px;width:100%;min-height:58px}
+.card{background:var(--card);border-radius:28px;padding:clamp(18px,4vw,32px)}
+[hidden]{display:none!important}
+a{color:var(--red);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="berry" viewBox="0 0 60 66"><path d="M30 64C12 56 3 36 6 23c3-11 15-12 24-7 9-5 21-4 24 7 3 13-6 33-24 41Z" fill="#dd2148"/><path d="M30 64c18-8 27-28 24-41-1-5-4-8-8-9 4 18-3 38-16 50Z" fill="#b01236"/><g fill="#ffd98a"><ellipse cx="19" cy="31" rx="2" ry="3"/><ellipse cx="31" cy="28" rx="2" ry="3"/><ellipse cx="42" cy="32" rx="2" ry="3"/><ellipse cx="25" cy="43" rx="2" ry="3"/><ellipse cx="36" cy="44" rx="2" ry="3"/></g><path d="M30 18c-7 5-14 3-18-2 6-1 10-4 13-7L29 1l5 8c3 3 8 6 14 7-4 5-11 7-18 2Z" fill="#3f9b4b"/></symbol></svg>
+
+<main>
+<style>
+#home header{text-align:center;padding-top:22px}
+#home h1{font-size:clamp(34px,9vw,52px)}
+#home header p{margin:8px 0 0}
+#cake{display:block;width:100%;max-height:300px;margin-bottom:-14px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:900;padding:0;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cats button:last-child{grid-column:1/-1}#cats button{text-align:left;line-height:1.35}#cats small{display:block;font-size:13px;font-weight:500}
+.opts button{padding-inline:8px}#cats button{padding-inline:14px}
+[aria-pressed=true]{background:var(--ink);color:var(--card)}
+#credit{font-size:14px;text-align:center;margin:18px 0 0}#credit a{color:inherit}
+#note{font-size:14px;margin:10px 0 0;text-align:center}
+</style>
+<section id="home">
+<header><h1>草莓狂熱盃隨機挑戰</h1><p>100 題隨機抽，選項順序也會打散</p></header>
+<svg id="cake" viewBox="0 0 640 270" role="img" aria-label="一座擺滿草莓的鮮奶油蛋糕">
+<circle cx="110" cy="76" r="34" fill="#fff" opacity=".28"/><circle cx="548" cy="60" r="46" fill="#fff" opacity=".22"/><circle cx="600" cy="150" r="18" fill="#fff" opacity=".3"/><circle cx="52" cy="160" r="20" fill="#fff" opacity=".25"/>
+<ellipse cx="320" cy="250" rx="262" ry="20" fill="#b01236" opacity=".35"/><ellipse cx="320" cy="240" rx="250" ry="20" fill="#fff"/><ellipse cx="320" cy="236" rx="214" ry="13" fill="#ffd3da"/>
+<path d="M130 142h380v80q-190 32-380 0Z" fill="#f7c873"/><path d="M430 142h80v80q-34 7-80 11Z" fill="#dda04a"/><path d="M130 176q190 26 380 0v18q-190 28-380 0Z" fill="#fff6e8"/>
+<g fill="#dd2148"><circle cx="176" cy="191" r="9"/><circle cx="236" cy="197" r="9"/><circle cx="298" cy="200" r="9"/><circle cx="360" cy="199" r="9"/><circle cx="422" cy="195" r="9"/><circle cx="476" cy="188" r="9"/></g>
+<path d="M122 134q198-34 396 0v14q0 20-18 20t-18-14q-2 26-22 26t-22-22q-4 18-20 18t-20-16q-4 34-24 34t-22-32q-4 16-20 16t-20-14q-4 26-22 26t-22-28q-4 20-22 20t-20-20q-4 28-22 28t-22-30q-4 12-20 12t-18-22Z" fill="#fffaf0"/>
+<path d="M210 70h220v52q-110 20-220 0Z" fill="#f7c873"/><path d="M376 70h54v52q-22 5-54 8Z" fill="#dda04a"/><path d="M202 64q118-26 236 0v12q0 18-16 18t-16-14q-4 26-22 26t-20-24q-4 14-20 14t-18-12q-4 24-22 24t-22-24q-4 14-20 14t-18-14q-4 20-20 20t-18-26Z" fill="#fffaf0"/>
+<use href="#berry" x="284" y="-4" width="72" height="76"/><use href="#berry" x="226" y="22" width="44" height="48"/><use href="#berry" x="370" y="22" width="44" height="48"/><use href="#berry" x="140" y="88" width="50" height="54"/><use href="#berry" x="450" y="88" width="50" height="54"/>
+</svg>
+<div class="card">
+<fieldset><legend>誰來挑戰</legend><div class="opts" id="teams"></div></fieldset>
+<fieldset><legend>要抽哪些題型（可複選）</legend><div class="opts" id="cats"></div></fieldset>
+<fieldset><legend id="cl">題數</legend><div class="opts" id="count"></div></fieldset>
+<fieldset><legend>每題限時</legend><div class="opts" id="limit"></div></fieldset>
+<button class="go r" id="start">開始抽題</button><p id="note" role="status"></p>
+</div>
+<p id="credit">部分題目改編自<a href="https://dcard-kirby-event-2026.netlify.app/" target="_blank" rel="noopener">卡比咖啡廳冬日祭投影片</a>，百科知識題參考維基百科，音樂由 YouTube 播放。<br>非官方粉絲作品，與任天堂及 HAL 研究所無關。</p>
+</section>
+
+<style>
+#play{padding-top:16px}
+#top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+#score{font-size:26px}
+#turn{font-size:22px}
+#berries{display:flex;flex-wrap:wrap;gap:4px;min-height:32px;margin-bottom:12px}
+#berries svg{width:26px;height:29px;opacity:.28;filter:grayscale(1)}#berries .hit{opacity:1;filter:none}
+#bar{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin:14px 0 18px}#bar i{display:block;height:100%;background:var(--red);border-radius:9px}
+#kind{display:flex;justify-content:space-between;font-weight:900;color:var(--red)}
+#q{font-size:clamp(22px,5.6vw,30px);line-height:1.4;margin-bottom:20px}
+#tune{margin-bottom:18px}#tune p{margin:8px 0 0;font-size:14px}
+#tv{position:relative;height:200px;border-radius:16px;overflow:hidden;background:#000}#tv iframe{display:block;width:100%;height:200px;border:0}
+/* 作答前蓋住影片，中間那一格會讓點擊穿過去，直接按到 YouTube 的播放鍵 */
+#veil{position:absolute;inset:0;background:var(--red);color:var(--on);display:grid;grid-template-rows:56px 1fr 56px;pointer-events:none}#veil span{pointer-events:auto}#veil b{display:grid;place-items:center;font-size:24px;text-align:center}
+#clues{padding-left:26px;margin:-8px 0 14px;font-size:19px;font-weight:700}#clues:empty{display:none}#more{width:100%;margin-bottom:18px;background:none;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+#berries.many svg{width:15px;height:17px}
+#ans{display:grid;gap:10px}
+#ans button{text-align:left;min-height:62px;font-size:17px;line-height:1.35}#ans small{display:block;font-weight:500;font-size:14px}
+#ans.two{grid-template-columns:repeat(2,minmax(0,1fr))}#ans.two button{min-height:130px;text-align:center;font-size:20px}
+#ans button:disabled{cursor:default;opacity:.55}#ans .right:disabled{opacity:1;background:var(--oksoft);color:var(--ok);box-shadow:inset 0 0 0 3px var(--ok)}#ans .wrong:disabled{opacity:1;box-shadow:inset 0 0 0 3px var(--red);text-decoration:line-through}
+#why{margin-top:18px}#why h2{font-size:24px;margin-bottom:6px}#why p{margin:0 0 12px}
+#foot{display:flex;gap:10px;margin-top:12px}#foot button{flex:1;background:var(--card)}
+#board{display:grid;gap:6px;margin-top:14px}#board div{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-radius:12px;font-weight:700}#board .now{background:var(--card)}
+.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:translateY(18px) rotate(-1.5deg);opacity:0}}
+</style>
+<section id="play" hidden>
+<div id="top"><span class="r" id="turn"></span><span class="r" id="score"></span></div>
+<div id="berries" aria-hidden="true"></div>
+<div class="card" id="qc">
+<div id="kind"><span id="kn"></span><span id="sec"></span></div><div id="bar"><i></i></div>
+<h2 id="q"></h2><div id="tune" hidden><div id="tv"><div id="slot"></div><div id="veil"><span></span><b class="r" id="vt"></b><span></span></div></div><p id="tip"></p></div><ol id="clues"></ol><button id="more" hidden></button><div id="ans"></div><div id="why" role="status"></div>
+</div>
+<div id="foot"><button id="swap">換一題</button><button id="quit">結束並結算</button></div>
+<div id="board"></div>
+</section>
+
+<style>
+#end{padding-top:28px}#end h1{font-size:clamp(34px,9vw,48px);text-align:center;margin-bottom:18px}
+.rank{display:grid;gap:14px;margin-bottom:22px}.rank p{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px;font-weight:900;font-size:18px}
+.rank i{display:block;height:20px;border-radius:10px;background:var(--red)}
+#miss h2{font-size:22px;margin-bottom:8px}#miss li{margin-bottom:12px}#miss ul{padding-left:20px;margin:0 0 20px}#miss b{color:var(--ok)}
+#end .go+button{width:100%;margin-top:10px}
+</style>
+<section id="end" hidden><h1 id="et"></h1><div class="card"><div class="rank" id="rank"></div><div id="miss"></div><button class="go r" id="again">同設定再抽一輪</button><button id="back">改設定</button></div></section>
+</main>
+
+<script>
+{
+/* 二選一：[題目, 正解, 錯誤選項, 解說] */
+const SIDE=[
+['在《星之卡比》官方設定中，卡比的身高是多少公分？','20 公分','30 公分','卡比身高約 20 公分！'],
+['1992 年發售的 Game Boy 初代《星之卡比》，卡比當時能不能複製敵人的能力？','不能複製','可以複製','初代只能吸入吐出，複製能力是 1993 年《星之卡比 夢之泉物語》才加入！'],
+['在《星之卡比 Wii 豪華版》小遊戲「接蛋」裡，頭巾瓦豆魯迪是用什麼接蛋？','拿著籃子','張大嘴巴','卡比與帝帝帝大王用嘴，頭巾瓦豆魯迪與魅塔騎士用籃子！'],
+['《星之卡比 探索發現》中，卡比拯救瓦豆魯迪後一起建設的基地叫什麼名字？','瓦豆魯迪小鎮','噗噗噗小鎮','正解是「瓦豆魯迪小鎮」！'],
+['魅塔騎士率領的巨大空中戰艦，名字叫什麼？','戰艦神戟／哈魯巴德（Halberd）','洛亞（Lor）','「洛亞」是魔法洛亞的星際飛船。'],
+['在《星之卡比 64》中，把「炸彈」跟「冰凍」兩種能力混合，卡比會變成什麼？','頭戴炸彈的雪人','發射冰塊的大砲','會變成會自爆的雪人！'],
+['《卡比的美食節》美食大賞最後結算時，隨機公開的 3 個額外獎勵，每項可加幾顆草莓？','加 40 顆','加 25 顆','每項獎勵固定 +40 顆草莓！'],
+['在《星之卡比 機器博博星球》中，哈魯特曼工業公司的總裁秘書名字叫什麼？','秘書蘇姿（Susie）','莉寶（Ribbon）','「莉寶」是《星之卡比 64》的妖精。'],
+['神祕劍士「冥蝶騎士（Morpho Knight）」，是由哪隻生物吸收強者後化身而成的？','紅黃相間的蝴蝶','純白蝴蝶','總是出現在片頭或動畫裡的紅黃相間／橘紅色蝴蝶！'],
+['日本「KIRBY CAFÉ（卡比咖啡廳）」官方設定中，卡比在店裡擔任什麼職務？','負責偷吃的擔當','負責端盤子的店長','勤奮工作的瓦豆魯迪，加上負責偷吃的卡比！']];
+/* 快問快答：[題目, 正解, [三個錯誤選項], 補充] */
+const QUIZ=[
+['《星之卡比 Wii 豪華版》全新追加的 2 種複製能力是什麼？','「沙子」與「裝甲」',['「馬戲團」與「甲蟲」','「遊騎兵」與「鑽頭」','「毒」與「超能力」'],''],
+['《星之卡比 探索發現》中，與卡比一起踏上旅程、右耳有個小缺口的水綠色新夥伴叫什麼名字？','艾菲靈',['莉寶','古伊','蘇姿'],''],
+['《夢之泉物語》與《夢之泉豪華版》中，卡比在最終決戰用來擊敗「夢魘」的傳說神器叫什麼？','星星神杖',['大師王冠','彩虹劍','水晶碎片'],'也稱「星星權杖」，它同時是夢之泉的動力源。'],
+['《星之卡比 機器博博星球》中，卡比搭乘的粉紅色裝甲，正式中文名稱叫什麼？','機器博博裝甲',['龍騎兵','九頭蛇','戰艦神戟'],''],
+['《星之卡比 新星同盟》中，由海內司收養、分別掌握冰、火、雷三種屬性的三姊妹，合稱為什麼？','三魔官姊妹',['洛切三姊妹','三元素騎士','星辰三人組'],'冰斧基斯、炎劍露啾、雷槍帕嚕提扎努。'],
+['在《星之卡比 鏡之大迷宮》中，卡比被「暗魅塔騎士」一劍劈成幾隻不同顏色的卡比？','4 隻',['2 隻','3 隻','10 隻'],'粉紅、黃、紅、綠。'],
+['《星之卡比 怪盜洛切團登場！》中，卡比為了搶回哪一樣被偷走的午茶點心，才展開整場大冒險？','草莓小蛋糕',['焦糖布丁','蘋果派','巧克力聖代'],''],
+['《星之卡比 超級豪華版》「向銀河許願」模式裡，踩著小丑球欺騙卡比、最後企圖控制波普之星的是誰？','魔嚕酷',['魔法洛亞','夢魘','塞克托尼亞'],''],
+['《卡比的馭天飛行》「城市競賽」中，下列哪一台是要集齊 3 個稀有零件才能組裝的「傳奇飛行器」？','龍騎兵（Dragoon）',['傳送之星（Warp Star）','洛亞（Lor）','戰艦神戟（Halberd）'],'另一台傳奇飛行器是九頭蛇（Hydra）。'],
+['會戴上睡帽原地打瞌睡的「睡覺」能力，在《星之卡比 探索發現》透過設計圖進化後會變成什麼能力？','深層睡覺',['甜夢午睡','冬眠','星空睡袋'],'']];
+const G={gb:'《星之卡比》',ss:'《星之卡比 超級豪華版》',adv:'《星之卡比 夢之泉物語》',k64:'《星之卡比 64》',air:'《卡比的馭天飛行》',am:'《星之卡比 鏡之大迷宮》',wii:'《星之卡比 Wii》',td:'《星之卡比 三重豪華》',pr:'《星之卡比 機器博博星球》',sa:'《星之卡比 新星同盟》',fl:'《星之卡比 探索發現》'};
+/* 曲目：[難度, 解說, 正解 [英文, 作品, 中文], 三個其他曲目]，順序要和下方 TUBE 相同 */
+const BGM=[
+['初階','系列最具代表性的第一關主題曲。',['Green Greens','gb','葛綠谷綠'],['Peanut Plains','ss','花生平原'],['Patched Plains','pr','拼布平原'],['Natural Plains','fl','自然草原']],
+['初階','探索發現的招牌人聲主題曲。',['Welcome to the New World!','fl','歡迎來到新世界！'],['Bright Spinning Planet','pr','閃耀旋轉的行星'],['Sun, Sky, Dreamstalk','td','天空、太陽與世界樹'],['Four Adventurers: Cookie Country','wii','和同伴4人：蒼綠村鄉']],
+['初階','與帝帝帝大王搶食競速的經典名曲，《卡比的美食節》亦收錄改編。',['Gourmet Race','ss','激烈衝突！美食比賽'],['Circuit Speedway','fl','環形賽道'],['Air Ride: Fantasy Meadows','air','馭天飛行模式：巨木綠野'],['Loud Locomotive','pr','轟隆隆火車頭']],
+['初階','女王塞克托尼亞的最終決戰曲。',['Moonstruck Blossom','td','狂花水月'],['Sky Tower','wii','天空塔'],['Faded & Flower','pr','凋零與花'],['Vs. Marx','ss','VS.魔嚕酷']],
+['初階','魔法洛亞奪取大師王冠後的最終決戰曲。',['C-R-O-W-N-E-D','wii','CROWNED'],['The One Who Controls the World','fl','支配世界之人'],['Revenge of the Enemy','td','宿敵的復仇'],['Miracle Matter','k64','奇蹟物質']],
+['初階','最受歡迎的「城市競賽」模式主旋律。',['City Trial','air','城市競賽：街道'],['Rush to the Goal!','wii','衝向終點！'],['Yearning for Yellow (Vroom!)','pr','嚮往黃色（噗嚕嚕！）'],['100-Yard Hop','k64','百碼跳跳賽']],
+['中階','第一關「自然草原」的關卡曲。',['Running Through the New World','fl','穿越新世界'],['Friendly Field','sa','友誼原野'],['Re: Green Greens','pr','Re：葛綠谷綠'],['Beyond the Hill','wii','山丘的另一端']],
+['中階','卡比 64 第一大關主題曲。',['Planet Popstar','k64','波普之星'],['Spring Breeze','ss','伴隨春風'],['Butter Building','adv','黃油大廈'],['Sacred Square','sa','神聖廣場']],
+['中階','貫穿全作的哈魯特曼工業公司社歌旋律。',['The Noble Haltmann','pr','聞名銀河的哈魯特曼'],['Boarding the Halberd','ss','戰艦神戟：甲板'],['Welcome to Wondaria','fl','歡迎來到奇幻樂園'],['Moonlight Capital','td','月影的帝都 塞昆托萊特亞']],
+['中階','森林區域代表曲，GBA 世代的童年回憶。',['Forest/Nature Area','am','森林・自然區域'],['Forest Stage','adv','森林關卡'],['Quiet Forest','k64','寂靜之森'],['Woods Wayfarer','wii','穿越森林']],
+['中階','片頭動畫與標題畫面主題曲。',['Twinkle☆Stars','sa','閃耀☆星星'],['Magolor, the Far-Flung Traveler','wii','來自遠方的旅人魔法洛亞'],["Kirby's Triumphant Return",'ss','卡比凱旋主題'],['A New Wind for Tomorrow','gb','明天有明天的輕風吹拂']],
+['中階','「野獸王帝帝帝大王」戰鬥曲。',['Roar of Dedede','fl','咆哮的帝帝帝'],["King Dedede's Theme",'ss','帝帝帝大王主題曲'],['Climactic Clash! Robo Dedede','wii','決戰！機器帝帝帝'],["Dedede's Tridimensional Cannon",'pr','帝帝帝的三次元大砲']],
+['中階','馭天飛行最經典的高速賽道神曲。',['Checker Knights','air','馭天飛行模式：棋盤騎士'],['Fierce Winds','wii','狂風呼嘯'],['Neo Star','k64','新星'],['Rhythm Route','pr','節奏之路']],
+['高階','第五大陸「原始荒野大地」的關卡曲。',['Moonlight Canyon','fl','月光峽谷'],['Sandy Wilds','wii','沙塵荒野'],['Dried-up Sea','pr','乾涸之海'],['Rock Star','k64','岩石之星']],
+['高階','最終決戰「星之夢」第一階段宇宙空戰曲。',['Vagrant Counting Song of Retrospection','pr','回歷與追憶的數字之歌'],['Milky Way Wishes: Shooting','ss','向銀河許願：射擊關卡'],['Heroes in Another Dimension','sa','異空間的英雄們'],['Another Dimension','wii','異次元空間']],
+['高階','最終魔王「終焉·虛無」決戰組曲。',['Suite: The Star-Conquering Traveler','sa','組曲：征服星辰的旅人'],['The Fate of Two Worlds','fl','兩個世界的命運'],['Final Boss','adv','最終魔王'],['Fatal Error','pr','致命錯誤']],
+['高階','最終魔王「菲克特·艾菲里斯」史詩決戰曲。',['Two Planets Approach the Roche Limit','fl','總有一天雙星會到達洛希極限'],['Diadem, Destruction, Deliverance','wii','王冠、破滅、救贖'],['Arena Showdown','ss','競技場之戰'],['Last Friends','sa','最後的朋友們']],
+['高階','集齊全部水晶碎片後才能挑戰的真最終魔王決戰曲。',['0² Battle','k64','VS.零二'],['Morpho Knight','fl','審判的夢蝶：冥蝶騎士'],['VS. Star Dream','pr','VS.星之夢'],['Ultra-Super Boss Battle','wii','超級魔王之戰']],
+['難題','第四大陸「冬日角」的關卡曲。',['Northeast Frost Street','fl','北邊的白色街道'],['Shiver Star','k64','冰凍之星'],['White Wafers','wii','霧白望雪'],['Air Ride: Frozen Hillside','air','馭天飛行模式：冰封天地']],
+['壓軸','卡比 64 第五大關的工廠關卡曲。',['Studying the Factory','k64','工廠參觀'],['Techno Factory','wii','科技工廠'],['Industrial Laboratory','pr','工業研究所'],['Burning, Churning Power Plant','fl','熊熊燃燒的發電廠']]];
+/* 維基百科題：[題目, 正解, [三個錯誤選項], 補充, 出處 s=Kirby (series) c=Kirby (character)] */
+const WIKI=[
+['卡比是由哪一位遊戲製作人創造的？','櫻井政博',['宮本茂','岩田聰','熊崎信也'],'他當時任職於 HAL 研究所。','c'],
+['櫻井政博大約在幾歲時構思出卡比這款遊戲？','19 歲',['16 歲','24 歲','30 歲'],'時間大約是 1990 年 5 月。','c'],
+['卡比圓滾滾的造型，最初在開發時是做什麼用的？','暫代主角的占位圖',['敵人角色','背景的氣球','分數圖示'],'櫻井政博後來覺得這個造型更合適，就留了下來。','c'],
+['卡比在開發階段原本叫什麼名字？','波波波（Popopo）',['噗噗噗（Pupupu）','圓圓（Marumaru）','莫可（Mocco）'],'遊戲也曾命名為 Twinkle Popo。','c'],
+['據說卡比的名字與 John Kirby 有關，他的職業是什麼？','律師',['太空人','漫畫家','棒球選手'],'他曾在訴訟中替任天堂辯護。','c'],
+['John Kirby 替任天堂辯護的那場著名官司，對手是哪家公司？','環球影業',['迪士尼','世嘉','雅達利'],'案名是 Universal City Studios 對任天堂。','c'],
+['初代遊戲在歐美的包裝封面上，卡比是什麼顏色？','白色',['粉紅色','黃色','藍色'],'Game Boy 畫面只有灰階，看不出原本設定的粉紅色。','s'],
+['宮本茂最初以為卡比是什麼顏色？','黃色',['白色','綠色','紅色'],'櫻井政博則從一開始就想做成粉紅色。','s'],
+['長年替卡比配音的日本聲優是誰？','大本真基子',['大谷育江','林原惠美','釘宮理惠'],'她從初代《任天堂明星大亂鬥》起就擔任卡比的聲音。','c'],
+['初代《星之卡比》共有幾個關卡？','5 個',['3 個','8 個','12 個'],'','s'],
+['首度加入複製能力的《星之卡比 夢之泉物語》，總共有幾種複製能力？','25 種',['12 種','18 種','40 種'],'','s'],
+['《星之卡比 夢之泉物語》最早在哪一台主機推出？','紅白機',['Game Boy','超級任天堂','任天堂 64'],'','s'],
+['《星之卡比 2》裡能一起冒險的動物夥伴有幾種？','3 種',['2 種','5 種','7 種'],'陸庫、海恩和空。','s'],
+['哪個反派勢力是在《星之卡比 2》首次登場？','黑暗物質',['哈魯特曼工業公司','洛切團','三魔官'],'','s'],
+['《星之卡比 3》的動物夥伴增加到幾種？','6 種',['4 種','8 種','10 種'],'','s'],
+['《星之卡比 3》隱藏的最終頭目是誰？','零（Zero）',['夢魘','魔嚕酷','星之夢'],'','s'],
+['在《星之卡比 64》中，哪個角色首次在系列裡開放玩家操作？','帝帝帝大王',['魅塔騎士','瓦豆魯迪','魔法洛亞'],'','s'],
+["2000 年的 Game Boy Color 遊戲 Kirby Tilt 'n' Tumble 要怎麼操作卡比？",'傾斜主機',['對麥克風吹氣','用觸控筆畫線','連接跳舞墊'],'卡匣內建動作感應器。','s'],
+["Kirby Tilt 'n' Tumble 的北美版卡匣是什麼外觀？",'透明粉紅色',['金色','星形','夜光綠色'],'','s'],
+['《星之卡比 夢之泉豪華版》重製了哪一款遊戲？','《夢之泉物語》',['《星之卡比 2》','《星之卡比 64》','《星之卡比 超級豪華版》'],'重製版在 Game Boy Advance 推出。','s'],
+['《卡比的馭天飛行》在哪一台主機推出？','GameCube',['任天堂 64','Wii','Wii U'],'它也是唯一一款在該主機上市的卡比遊戲。','s'],
+['《星之卡比 鏡之大迷宮》中，卡比用什麼道具呼叫分身來幫忙？','手機',['哨子','魔法鏡','煙火'],'','s'],
+['2005 年的 DS 遊戲 Kirby: Canvas Curse 中，玩家如何引導卡比前進？','用觸控筆畫出路徑',['用十字鍵走路','對麥克風喊叫','轉動主機'],'這款遊戲裡卡比是一顆球。','s'],
+["《毛線卡比》（Kirby's Epic Yarn）是由哪家公司開發的？",'Good-Feel',['Vanpool','DMA Design','Flagship'],'這款遊戲起初並不是卡比作品。','s'],
+['Wii 上的卡比 20 周年紀念合輯，收錄了幾款早期作品？','6 款',['3 款','10 款','20 款'],'','s'],
+['《星之卡比 三重豪華》是哪一台主機的遊戲？','任天堂 3DS',['任天堂 DS','Wii U','Switch'],'','s'],
+['《星之卡比 新星同盟》在哪一年推出？','2018 年',['2014 年','2016 年','2020 年'],'','s'],
+['《星之卡比 探索發現》在哪一年推出？','2022 年',['2019 年','2020 年','2024 年'],'','s'],
+['依維基百科統計，系列中銷量最高的是哪一款？','《星之卡比 探索發現》',['初代《星之卡比》','《星之卡比 新星同盟》','《星之卡比 Wii》'],'約 752 萬套，超越初代的約 513 萬套。','s'],
+['《星之卡比》電視動畫總共有幾集？','100 集',['26 集','52 集','150 集'],'','s'],
+['《星之卡比》電視動畫在日本哪一年開播？','2001 年',['1995 年','1998 年','2006 年'],'播到 2003 年。','s'],
+["1994 年的超級任天堂遊戲 Kirby's Dream Course 是以哪種運動為基礎？",'高爾夫球',['網球','足球','棒球'],'採用斜角俯視的立體球場。','s'],
+["Kirby's Avalanche 其實是哪一款益智遊戲的歐美改版？",'魔法氣泡（Puyo Puyo）',['俄羅斯方塊','瑪利歐醫生','方塊獸'],'','s'],
+['卡比 20 周年時，粉絲聚在一起創下了哪項金氏世界紀錄？','最多人同時吹泡泡糖',['最多人同時吃蛋糕','最長的卡比娃娃隊伍','最大的草莓塔'],'共有 536 人參加，地點在 Penny Arcade Expo。','c'],
+['在《任天堂明星大亂鬥 X》（2008）中，卡比的最後絕招是什麼？','廚師',['究極之劍','傳送之星','黑洞'],'後來的作品才改成究極之劍。','c'],
+['粉紅色的卡比曾客串哪一款《薩爾達傳說》？','織夢島',['時之笛','風之律動','曠野之息'],'','c']];
+/* 線索猜猜看：[答案, 三條由模糊到明顯的線索]，錯誤選項取自同一組 */
+const SETS=[[
+['汽車塞滿嘴卡比','底下有輪子','衝刺起來可以撞開障礙物','平常在馬路上跑'],
+['自動販賣機塞滿嘴卡比','會把東西射出去攻擊','射出去的是罐裝飲料','投幣就能買飲料'],
+['三角錐塞滿嘴卡比','頭頂尖尖的','跳起來往下刺，能刺穿裂開的地面','施工現場常看到的路障'],
+['雲霄飛車塞滿嘴卡比','只能沿著固定路線前進','在軌道上高速奔馳','遊樂園裡最刺激的設施'],
+['燈泡塞滿嘴卡比','在暗處特別有用','能讓看不見的路現形','身體會發光'],
+['拱門塞滿嘴（滑翔）卡比','適合離開地面使用','張開身體乘風前進','原本是一座門'],
+['水球塞滿嘴卡比','身體變得又大又軟','走起路來搖搖晃晃','可以噴水沖掉髒東西']],[
+['吃到圓滾滾的美食節卡比','體型會一直改變','在點心世界裡滾來滾去','吃下越多草莓就越大'],
+['裝甲卡比','外表看起來像機械','《Wii 豪華版》新增的能力','雙肩可以發射大砲'],
+['料理卡比','會用到一件大型器具','能把敵人變成食物','拿著大鍋，戴著廚師帽'],
+['陽傘卡比','手上拿著日常用品','能放慢落下的速度','下雨天也用得上'],
+['睡覺卡比','使用時毫無防備','頭上戴著軟軟的帽子','會吹出鼻涕泡']],[
+['帝帝帝大王','身材圓滾滾','自封為王','扛著一把大槌子'],
+['魅塔騎士','不輕易露出真面目','披風展開就是翅膀','戴著面具、手持長劍'],
+['魔法洛亞','來自異次元的旅人','披著斗篷，擅長魔法','駕駛星際飛船洛亞'],
+['頭巾瓦豆魯迪','個子嬌小，是可靠的夥伴','用長矛戰鬥','頭上綁著藍色布巾'],
+['風語大樹','站在原地不會走動','會從嘴裡吹氣','會掉下蘋果'],
+['獨眼雲','飄在空中','身上只有一隻眼睛','會放出閃電'],
+['銀河新星 NOVA','體型非常巨大','是漂浮在宇宙的機械','傳說能實現願望'],
+['魔嚕酷','個性愛惡作劇','喜歡踩著球','戴著雙色小丑帽']],[
+['機器博博裝甲','體型比卡比大得多','能掃描敵人來變換型態','粉紅色的機械裝甲'],
+['動物夥伴陸庫、海恩、空','這不是一台機器','各自擅長陸地、水中和天空','卡比可以騎著牠們冒險'],
+['龍騎兵','被稱為傳奇','要集齊 3 個零件才能組裝','飛行能力特別出色'],
+['傳送之星','卡比很常使用','能載著卡比飛越天空','外形是一顆黃色星星']]];
+const CLUE=SETS.flatMap(s=>s.map(x=>({a:x[0],clues:x.slice(1),from:s.map(y=>y[0]).filter(y=>y!==x[0])})));
+const CATS={side:['二選一',10,SIDE],quiz:['快問快答',15,QUIZ],bgm:['聽歌猜曲',15,BGM],wiki:['百科知識',15,WIKI],clue:['線索猜猜看',30,CLUE]};
+const TEAMS=['草莓卡比隊','蘋果派瓦豆魯迪隊','帝帝帝大王烤雞隊','魅塔騎士聖代隊'];
+const $=i=>document.getElementById(i),KEY='berry-cup-1';
+const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let P={teams:1,cats:['side','quiz','bgm','wiki','clue'],count:10,limit:30,seen:[]},S={view:'home'},tick=0;
+try{Object.assign(P,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+
+/* 抽題：沒出過的題目優先，全部出完才會重複 */
+const ids=()=>P.cats.flatMap(c=>CATS[c][2].map((_,i)=>c+i));
+const deal=()=>{const all=ids();return[...mix(all.filter(i=>!P.seen.includes(i))),...mix(all.filter(i=>P.seen.includes(i)))]};
+function make(id){
+  const c=id.replace(/\d+/,''),n=+id.match(/\d+/)[0],d=CATS[c][2][n],o={id,c,pts:CATS[c][1]};
+  if(c==='side')return{...o,q:d[0],a:d[1],why:d[3],opts:mix([d[1],d[2]]).map(t=>[t])};
+  if(c==='quiz'||c==='wiki')return{...o,q:d[0],a:d[1],why:d[3],wiki:d[4]?`https://en.wikipedia.org/wiki/Kirby_(${d[4]==='s'?'series':'character'})`:'',opts:mix([d[1],...d[2]]).map(t=>[t])};
+  if(c==='clue')return{...o,q:'這是誰，或是什麼？',a:d.a,clues:d.clues,why:'',opts:mix([d.a,...mix(d.from).slice(0,3)]).map(t=>[t])};
+  const s=d[2],why=`${s[2]}（${s[0]}）出自${G[s[1]]}。${d[1]}`;
+  return{...o,lv:d[0],why,q:'聽聽看，這是哪一首曲子？',a:s[2],song:n+1,
+    opts:mix(d.slice(2)).map(x=>[x[2],`${x[0]}　${G[x[1]]}`])};
+}
+const per=()=>Math.min(P.count,Math.floor(ids().length/P.teams));
+
+function pick(box,list,on,set){
+  $(box).innerHTML=list.map(([v,t,s])=>`<button data-v="${v}" aria-pressed="${on(v)}">${t}${s?`<small>${s}</small>`:''}</button>`).join('');
+  $(box).onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);save();home();$(box).querySelector(`[data-v="${b.dataset.v}"]`).focus()};
+}
+function home(){
+  pick('teams',[[1,'單人'],[2,'2 隊'],[3,'3 隊'],[4,'4 隊']],v=>P.teams==v,v=>P.teams=+v);
+  pick('cats',Object.entries(CATS).map(([k,c])=>[k,c[0],`${c[2].length} 題，${k==='clue'?'最高':'每題'} ${c[1]} 分`]),v=>P.cats.includes(v),v=>{P.cats=P.cats.includes(v)?P.cats.filter(x=>x!==v):[...P.cats,v]});
+  pick('count',[[5,'5 題'],[10,'10 題'],[20,'20 題'],[100,'全部']],v=>P.count==v,v=>P.count=+v);
+  pick('limit',[[10,'10 秒'],[20,'20 秒'],[30,'30 秒'],[0,'不限時']],v=>P.limit==v,v=>P.limit=+v);
+  $('cl').textContent=P.teams>1?'每隊題數':'題數';
+  const n=per();$('start').disabled=!n;
+  $('note').textContent=!P.cats.length?'請至少選一種題型':n<P.count&&P.count<100?`所選題庫不夠，這局會是${P.teams>1?'每隊':''} ${n} 題`:P.count===100?`這局${P.teams>1?'每隊':'共'} ${n} 題`:'';
+}
+function begin(){
+  const n=per()*P.teams,pool=deal();
+  S={view:'play',teams:P.teams,limit:P.limit,list:pool.slice(0,n),rest:pool.slice(n),i:0,score:Array(P.teams).fill(0),log:[]};next();
+}
+function next(){
+  if(S.i>=S.list.length){S.view='end';return show()}
+  S.cur=make(S.list[S.i]);S.done=null;S.shown=1;S.left=S.limit;
+  P.seen=[...P.seen.filter(x=>x!==S.cur.id),S.cur.id];
+  if(ids().every(x=>P.seen.includes(x)))P.seen=[S.cur.id];
+  save();show();$('qc').classList.remove('pop');void $('qc').offsetWidth;$('qc').classList.add('pop');scrollTo(0,0);
+}
+function answer(v){
+  if(S.done)return;const t=S.i%S.teams,ok=v===S.cur.a;
+  S.done={v,ok};if(ok)S.score[t]+=S.cur.pts;S.log.push({t,ok,q:S.cur.clues?S.cur.clues.join('、'):S.cur.song?'聽歌猜曲目':S.cur.q,a:S.cur.a});show();
+}
+function clock(){
+  clearInterval(tick);const c=S.cur,timed=S.limit>0&&!c.song;
+  const paint=()=>{$('sec').textContent=!S.limit||c.song?'':`${Math.ceil(S.left)} 秒`;$('bar').hidden=!S.limit||!!c.song;$('bar').firstChild.style.width=S.limit?S.left/S.limit*100+'%':0};
+  paint();if(!timed||S.done)return;
+  let last=Date.now();
+  tick=setInterval(()=>{const n=Date.now();S.left=Math.max(0,S.left-(n-last)/1000);last=n;paint();if(!S.left){clearInterval(tick);answer(null)}},100);
+}
+/* 每首歌的 YouTube 影片編號，第一個不能播就換下一個 */
+const TUBE=['twPSaCABakA KRRUzIggjyw','HUAy4LBjdHU pRVNuZnO3h8','v-aYCe9D7jo Se1uh3PS78Y','Uf4Tm8UEcvw EZ2XwjMi0Iw','p0BC050QG-Y 7Nli7kdhWHg','QfPfwbTteNE eDA__URrjs0','h2Ec6u_g3zM IZ1kYYOhTzU','-0uZEUjfz_8 gvdZ4_CQt5g','8HbSnNf86nI BYgRzVnRGRk','_JhkK_SdDig 6Y1Sv_PSKgc','o-298bHrU54 m7_132gN3ls','Y0X0LIRlt_4 CD2VUNjMyiA','hdTyIPkDiow qR_mnGlhS50','L8gtU4KwihA Jv7zfaSFDrI','tK1_m7f1UhA ImxsPtzV5gw','y5l3Zz58264','Paw4n5xmqxQ Oj-guV_WstU','GzUrnDea6_c AOuRO6zjdh8','nlUx8_9gtvc oo3Si7ukL1c','HCIMHn5FEYQ f0BIqgKyrbY'].map(x=>x.split(' '));
+let api,yt=null,now='',turn=0;
+const loadApi=()=>api||=new Promise((ok,no)=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{api=null;no()};document.head.append(s)});
+const say=(a,b)=>{$('vt').textContent=a;$('tip').textContent=b||'這題不計時，可以重複聽。音樂由 YouTube 播放。'};
+const fail=()=>say('這首無法播放','請確認網路連線，或按「換一題」。');
+function hush(){turn++;now='';try{yt?.destroy()}catch(e){}yt=null;$('slot').outerHTML='<div id="slot"></div>'}
+function tune(c){
+  $('tune').hidden=!c.song;if(!c.song){if(now)hush();return}
+  $('veil').hidden=!!S.done;
+  if(now!==c.id){hush();now=c.id;mount(TUBE[c.song-1],0,turn)}
+}
+function mount(list,k,my){
+  if(location.protocol==='file:')return say('放到網站上才能播放','YouTube 不允許在本機檔案裡播放，上傳到 GitHub Pages 後就會有聲音。');
+  if(k>=list.length)return fail();
+  say('音樂載入中');
+  loadApi().then(()=>{
+    if(my!==turn)return;
+    $('slot').innerHTML='<div></div>';
+    yt=new YT.Player($('slot').firstChild,{width:'100%',height:200,videoId:list[k],playerVars:{playsinline:1,controls:0,disablekb:1,fs:0,rel:0,iv_load_policy:3},events:{
+      onReady:e=>{if(my!==turn)return;e.target.getIframe().title='題目音樂';say('點這裡播放')},
+      onStateChange:e=>{if(my===turn)say({1:'播放中，點一下暫停',2:'點這裡繼續播放',3:'音樂載入中',0:'點這裡重播'}[e.data]||'點這裡播放')},
+      onError:()=>{if(my!==turn)return;try{yt.destroy()}catch(e){}mount(list,k+1,my)}}});
+  }).catch(()=>{if(my===turn)fail()});
+}
+function play(){
+  const c=S.cur,t=S.i%S.teams,d=S.done;
+  $('turn').textContent=S.teams>1?`輪到${TEAMS[t]}`:`第 ${S.i+1} 題，共 ${S.list.length} 題`;
+  $('score').textContent=`${S.score[t]} 分`;
+  const mine=S.log.filter(l=>l.t===t),all=S.list.length/S.teams;
+  $('berries').innerHTML=Array.from({length:all},(_,i)=>`<svg class="${mine[i]?.ok?'hit':''}"><use href="#berry"/></svg>`).join('');
+  $('berries').className=all>20?'many':'';
+  $('kn').textContent=`${CATS[c.c][0]}${c.lv?`・${c.lv}`:''}　+${c.pts} 分`;
+  $('ans').className=c.c==='side'?'two':'';
+  $('clues').innerHTML=c.clues?c.clues.slice(0,d?3:S.shown).map(x=>`<li>${esc(x)}</li>`).join(''):'';
+  tune(c);
+  $('more').hidden=!c.clues||!!d||S.shown>2;$('more').textContent=`再看一條線索（變成 ${c.pts-10} 分）`;
+  {
+    $('q').textContent=c.q;
+    $('ans').innerHTML=c.opts.map((o,i)=>`<button data-i="${i}" ${d?'disabled':''} class="${d?o[0]===c.a?'right':o[0]===d.v?'wrong':'':''}">${esc(o[0])}${o[1]?`<small>${esc(o[1])}</small>`:''}</button>`).join('');
+  }
+  $('why').innerHTML=d?`<h2>${d.ok?`答對了，+${c.pts} 分`:d.v===null?'時間到':'答錯了'}</h2>${c.why?`<p>${esc(c.why)}</p>`:''}${c.wiki?`<p><a href="${c.wiki}" target="_blank" rel="noopener">維基百科出處</a></p>`:''}<button class="go r" id="nx">${S.i+1<S.list.length?'抽下一題':'看結果'}</button>`:'';
+  $('swap').hidden=!!d||!S.rest.length;
+  $('board').innerHTML=S.teams>1?S.score.map((s,i)=>`<div class="${i===t?'now':''}"><span>${TEAMS[i]}</span><span>${s} 分</span></div>`).join(''):'';
+  clock();
+}
+function end(){
+  const r=S.score.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s),m=Math.max(1,r[0].s),miss=S.log.filter(l=>!l.ok),hit=S.log.filter(l=>l.ok).length;
+  $('et').textContent=S.teams===1?`${r[0].s} 分`:r[0].s===r[1].s?'平手！':`${TEAMS[r[0].i]}獲勝`;
+  $('rank').innerHTML=S.teams===1?`<p><span>答對</span><span>${hit} / ${S.log.length} 題</span></p>`:r.map(x=>`<div><p><span>${TEAMS[x.i]}</span><span>${x.s} 分</span></p><i style="width:${Math.max(2,x.s/m*100)}%"></i></div>`).join('');
+  $('miss').innerHTML=miss.length?`<h2>答錯的題目</h2><ul>${miss.map(l=>`<li>${esc(l.q)}<br><b>${esc(l.a)}</b></li>`).join('')}</ul>`:'';
+}
+function show(){
+  if(S.view!=='play')hush();
+  clearInterval(tick);for(const v of['home','play','end'])$(v).hidden=v!==S.view;
+  ({home,play,end})[S.view]();
+}
+$('start').onclick=begin;$('again').onclick=begin;
+$('back').onclick=()=>{S={view:'home'};show();scrollTo(0,0)};
+$('quit').onclick=()=>{S.view=S.log.length?'end':'home';show();scrollTo(0,0)};
+$('swap').onclick=()=>{S.rest.push(S.list[S.i]);S.list[S.i]=S.rest.shift();next()};
+$('ans').onclick=e=>{const b=e.target.closest('button');if(!b||S.done)return;
+  answer(S.cur.opts[+b.dataset.i][0])};
+$('more').onclick=()=>{S.shown++;S.cur.pts-=10;play()};
+$('why').onclick=e=>{if(e.target.id==='nx'){S.i++;next()}};
+const hot=window.claude?.hot,boot=d=>{if(d?.view)S=d;show()};
+hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

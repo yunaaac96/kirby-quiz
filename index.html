@@ -5,7 +5,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>草莓狂熱盃隨機挑戰</title>
-<meta name="claude:search" content="星之卡比主題的隨機問答遊戲，120 題分成二選一、快問快答、聽歌猜曲、百科知識與線索猜猜看五類。玩家選擇單人或二到四隊、題型與題數，分組時可搶答或輪流，系統隨機抽題、倒數並自動計分，結束後可回顧答錯的題目。畫面是粉紅草莓蛋糕風格。又稱 Kirby trivia quiz、派對團康、隨機題庫。">
+<meta name="claude:search" content="星之卡比主題的隨機問答遊戲，120 題分成二選一、快問快答、聽歌猜曲、百科知識與線索猜猜看五類。玩家選擇單人或二到四隊、題型與題數，分組時可搶答或輪流，系統隨機抽題、倒數並自動計分，結束後可儲存成績圖片並回顧答錯的題目。畫面是粉紅草莓蛋糕風格。又稱 Kirby trivia quiz、派對團康、隨機題庫。">
 <meta name="description" content="120 題星之卡比問答：聽歌猜曲、線索猜猜看、快問快答。手機打開就能玩，單人或 2～4 隊搶答都可以！">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
@@ -144,10 +144,13 @@ legend{font-weight:900;padding:0;margin-bottom:8px}
 #end{padding-top:28px}#end h1{font-size:clamp(34px,9vw,48px);text-align:center;margin-bottom:18px}
 .rank{display:grid;gap:14px;margin-bottom:22px}.rank p{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px;font-weight:900;font-size:18px}
 .rank i{display:block;height:20px;border-radius:10px;background:var(--red)}
+#badge{text-align:center;font-size:20px;margin:0}
+#share{margin-bottom:24px}#pic{display:block;width:100%;max-width:420px;margin:0 auto;border-radius:20px}#hold{text-align:center;font-size:14px;margin:8px 0 12px}#card{margin:10px 0 0;padding:14px 16px;border-radius:16px;background:var(--soft);font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}#share .opts{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}#share .opts button{background:var(--ink);color:var(--card)}#said{margin:8px 0 0;font-size:14px;text-align:center}#said:empty{display:none}
 #miss h2{font-size:22px;margin-bottom:8px}#miss li{margin-bottom:12px}#miss ul{padding-left:20px;margin:0 0 20px}#miss b{color:var(--ok)}
 #end .go+button{width:100%;margin-top:10px}
 </style>
-<section id="end" hidden><h1 id="et"></h1><div class="card"><div class="rank" id="rank"></div><div id="miss"></div><button class="go r" id="again">同設定再抽一輪</button><button id="back">改設定</button></div></section>
+<section id="end" hidden><h1 id="et"></h1><div class="card"><div class="rank" id="rank"></div>
+<div id="share"><img id="pic" alt="" hidden><p id="hold" hidden>手機可以長按圖片儲存</p><div class="opts"><button id="send" hidden>分享圖片</button><button id="keep">下載圖片</button><button id="copy">複製文字和連結</button></div><p id="said" role="status"></p><pre id="card" hidden></pre></div><div id="miss"></div><button class="go r" id="again">同設定再抽一輪</button><button id="back">改設定</button></div></section>
 </main>
 
 <script>
@@ -360,7 +363,7 @@ sound();
 const ids=()=>P.cats.flatMap(c=>CATS[c][2].map((_,i)=>c+i));
 const deal=()=>{const all=ids();return[...mix(all.filter(i=>!P.seen.includes(i))),...mix(all.filter(i=>P.seen.includes(i)))]};
 function make(id){
-  const c=id.replace(/\d+/,''),n=+id.match(/\d+/)[0],d=CATS[c][2][n],o={id,c,pts:CATS[c][1]};
+  const c=id.replace(/\d+/,''),n=+id.match(/\d+/)[0],d=CATS[c][2][n],o={id,c,pts:CATS[c][1],max:CATS[c][1]};
   if(c==='side')return{...o,q:d[0],a:d[1],why:d[3],opts:mix([d[1],d[2]]).map(t=>[t])};
   if(c==='quiz'||c==='wiki')return{...o,q:d[0],a:d[1],why:d[3],wiki:d[4]?`https://en.wikipedia.org/wiki/Kirby_(${d[4]==='s'?'series':'character'})`:'',opts:mix([d[1],...d[2]]).map(t=>[t])};
   if(c==='clue')return{...o,q:'這是誰，或是什麼？',a:d.a,clues:d.clues,why:'',opts:mix([d.a,...mix(d.from).slice(0,3)]).map(t=>[t])};
@@ -412,7 +415,7 @@ function next(){
 }
 function finish(v,t){
   const ok=v===S.cur.a;fx(ok?'right':v===null&&!S.out.length?'up':'wrong');S.done={v,ok,t};if(ok)S.score[t]+=S.cur.pts;
-  S.log.push({t,ok,q:S.cur.clues?S.cur.clues.join('、'):S.cur.song?'聽歌猜曲目':S.cur.q,a:S.cur.a});show();
+  S.log.push({t,ok,c:S.cur.c,max:S.cur.max,q:S.cur.clues?S.cur.clues.join('、'):S.cur.song?'聽歌猜曲目':S.cur.q,a:S.cur.a});show();
 }
 function answer(v){
   if(S.done)return;
@@ -484,12 +487,65 @@ function play(){
   $('board').innerHTML=S.teams>1?S.score.map((s,i)=>`<div class="${(S.buzz?d?.ok&&i===d.t||i===S.who:i===t)?'now':''}"><span>${TEAMS[i]}${members(i).length?`<small>${esc(members(i).join('、'))}</small>`:''}</span><span>${s} 分</span></div>`).join(''):'';
   clock();
 }
+/* 稱號看答對率，至少答 10 題才有 */
+const RANKS=[[100,'傳說級甜點大師'],[90,'卡比咖啡廳店長'],[75,'資深甜點冒險家'],[50,'草莓點心師'],[25,'見習服務生'],[0,'負責偷吃的擔當']];
+const URL_='https://yunaaac96.github.io/kirby-quiz/';
 function end(){
-  const r=S.score.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s),m=Math.max(1,r[0].s),miss=S.log.filter(l=>!l.ok),hit=S.log.filter(l=>l.ok).length;
-  $('et').textContent=S.teams===1?`${r[0].s} 分`:r[0].s===r[1].s?'平手！':`${TEAMS[r[0].i]}獲勝`;
-  $('rank').innerHTML=S.teams===1?`<p><span>答對</span><span>${hit} / ${S.log.length} 題</span></p>`:r.map(x=>`<div><p><span>${TEAMS[x.i]}</span><span>${x.s} 分</span></p><i style="width:${Math.max(2,x.s/m*100)}%"></i></div>`).join('');
+  const n=S.log.length,solo=S.teams===1,hit=S.log.filter(l=>l.ok).length,pct=Math.floor(hit/n*100),miss=S.log.filter(l=>!l.ok);
+  const r=S.score.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s),m=Math.max(1,r[0].s),full=S.log.reduce((a,l)=>a+l.max,0);
+  const kinds=Object.keys(CATS).filter(c=>S.log.some(l=>l.c===c)),total=Object.values(CATS).reduce((a,c)=>a+c[2].length,0);
+  const what=n===total?`全部 ${n} 題`:kinds.length===1?`${CATS[kinds[0]][0]} ${n} 題`:`隨機 ${n} 題`;
+  const title=n>=10?RANKS.find(x=>pct>=x[0])[1]:'';
+  const win=solo?'':r[0].s===r[1].s?'平手！':`${TEAMS[r[0].i]}獲勝`;
+  $('et').textContent=solo?`答對率 ${pct}%`:win;
+  $('rank').innerHTML=solo?`${title?`<h2 id="badge">稱號：${title}</h2>`:''}<div><p><span>答對</span><span>${hit} / ${n} 題</span></p><p><span>得分</span><span>${r[0].s} / ${full} 分</span></p></div>`
+    :r.map(x=>`<div><p><span>${TEAMS[x.i]}</span><span>${x.s} 分</span></p><i style="width:${Math.max(2,x.s/m*100)}%"></i></div>`).join('');
+  $('card').textContent=['🍓 草莓狂熱盃隨機挑戰',...(solo?[`${what}，答對 ${hit} 題（${pct}%）`,...(title?[`稱號：${title}`]:[])]:[`${S.teams} 隊${S.buzz?'搶答':'輪流'}賽，${what}：${win}`,...r.map(x=>`${TEAMS[x.i]} ${x.s} 分`)]),URL_].join('\n');
+  $('card').hidden=true;$('said').textContent='';
+  draw({solo,what,title,pct,hit,n,win,rows:r.map(x=>[TEAMS[x.i],x.s,TC[x.i]])});
   $('miss').innerHTML=miss.length?`<h2>${S.buzz?'沒有隊伍答對的題目':'答錯的題目'}</h2><ul>${miss.map(l=>`<li>${esc(l.q)}<br><b>${esc(l.a)}</b></li>`).join('')}</ul>`:'';
 }
+/* 成績圖：1080×1350，直接在瀏覽器裡畫，不會上傳 */
+let shot=null,drawn=0;
+async function draw(d){
+  const my=++drawn;shot=null;$('pic').hidden=$('hold').hidden=$('send').hidden=true;$('keep').disabled=true;
+  try{
+    const F='Huninn,"Noto Sans TC",sans-serif',all='草莓狂熱盃隨機挑戰答對率稱號題第名分0123456789%/，：'+d.what+d.title+d.win+d.rows.map(x=>x[0]).join('');
+    await Promise.race([Promise.all([document.fonts.load(`700 80px Huninn`,all),document.fonts.load('700 40px "Noto Sans TC"',all)]).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);
+    const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;
+    const box=(X,Y,W,H,R,col)=>{x.fillStyle=col;x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.fill()};
+    const text=(t,X,Y,size,col='#47201a',al='center',max=880)=>{x.font=`700 ${size}px ${F}`;const w=x.measureText(t).width;if(w>max)x.font=`700 ${Math.floor(size*max/w)}px ${F}`;x.fillStyle=col;x.textAlign=al;x.textBaseline='middle';x.fillText(t,X,Y)};
+    x.fillStyle='#ff9fb0';x.fillRect(0,0,1080,1350);
+    const k=$('cake').cloneNode(true);k.setAttribute('xmlns','http://www.w3.org/2000/svg');k.setAttribute('width',900);k.setAttribute('height',380);k.insertAdjacentHTML('afterbegin',$('berry').outerHTML);
+    const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(k));await im.decode();
+    text('草莓狂熱盃隨機挑戰',540,92,84,'#47201a','center',980);
+    x.drawImage(im,90,160,900,380);
+    box(70,520,940,690,56,'#fff8e8');
+    if(d.solo){
+      text(d.what,540,600,46);text(`${d.pct}%`,540,765,230,'#cf1c42');text(`答對 ${d.hit} / ${d.n} 題`,540,930,56);
+      if(d.title){box(150,1010,780,136,40,'#cf1c42');text(d.title,540,1080,64,'#fff','center',700)}
+    }else{
+      text(d.win,540,605,68,'#cf1c42');text(d.what,540,680,38);
+      d.rows.forEach(([nm,s,col],i)=>{const y=735+i*114;box(120,y,840,98,30,col);text(nm,155,y+51,44,'#fff','left',560);text(`${s} 分`,925,y+51,44,'#fff','right',220)});
+    }
+    text('yunaaac96.github.io/kirby-quiz',540,1280,42);
+    const b=await new Promise((ok,no)=>c.toBlob(v=>v?ok(v):no(),'image/png'));
+    if(my!==drawn)return;
+    shot=new File([b],'kirby-quiz-score.png',{type:'image/png'});
+    /* 用 data 網址，手機長按才存得到 */
+    $('pic').src=c.toDataURL('image/png');$('pic').alt=$('card').textContent;$('pic').hidden=$('hold').hidden=false;$('keep').disabled=false;
+    $('send').hidden=!navigator.canShare?.({files:[shot]});
+  }catch(e){if(my===drawn){$('card').hidden=false;$('said').textContent='這個瀏覽器無法產生圖片，可以複製文字分享'}}
+}
+$('send').onclick=()=>navigator.share({files:[shot],text:$('card').textContent}).catch(e=>{if(e.name!=='AbortError')$('said').textContent='無法直接分享，請長按圖片儲存'});
+$('keep').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(shot);a.download=shot.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);$('said').textContent='如果沒有開始下載，請長按圖片儲存'};
+$('copy').onclick=async()=>{
+  let ok=true;$('card').hidden=false;try{await navigator.clipboard.writeText($('card').textContent)}catch(e){
+    const s=getSelection(),g=document.createRange();g.selectNodeContents($('card'));s.removeAllRanges();s.addRange(g);
+    try{ok=document.execCommand('copy')}catch(e){ok=false}
+  }
+  $('said').textContent=ok?'已複製，可以貼到留言了':'無法自動複製，請長按下面的文字複製';
+};
 function show(){
   if(S.view!=='play')hush();
   clearInterval(tick);for(const v of['home','squad','play','end'])$(v).hidden=v!==S.view;

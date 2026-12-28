@@ -54,7 +54,6 @@ legend{font-weight:900;padding:0;margin-bottom:8px}
 .opts button{padding-inline:8px}#cats button{padding-inline:14px}
 [aria-pressed=true]{background:var(--ink);color:var(--card)}
 #credit{font-size:14px;text-align:center;margin:18px 0 0}#credit a{color:inherit}
-#fresh{width:100%;margin-top:10px;background:none;box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
 #note{font-size:14px;margin:10px 0 0;text-align:center}
 </style>
 <section id="home">
@@ -75,7 +74,7 @@ legend{font-weight:900;padding:0;margin-bottom:8px}
 <fieldset><legend id="cl">題數</legend><div class="opts" id="count"></div></fieldset>
 <fieldset><legend>每題限時</legend><div class="opts" id="limit"></div></fieldset>
 <fieldset><legend>聲音</legend><div class="opts snd"><button data-snd="music"></button><button data-snd="sfx"></button></div></fieldset>
-<button class="go r" id="start">開始抽題</button><button id="fresh">只玩新增的 20 題聽歌題</button><p id="note" role="status"></p>
+<button class="go r" id="start">開始抽題</button><p id="note" role="status"></p>
 </div>
 <p id="credit">部分題目改編自<a href="https://dcard-kirby-event-2026.netlify.app/" target="_blank" rel="noopener">卡比咖啡廳冬日祭投影片</a>，百科知識題參考維基百科，聽歌題由 YouTube 播放，背景音樂為原創。<br>非官方粉絲作品，與任天堂及 HAL 研究所無關。</p>
 </section>
@@ -400,17 +399,15 @@ function squad(){
 $('names').oninput=()=>{P.names=$('names').value;P.squad=[];save();squad()};
 $('draw').onclick=()=>{const g=Array.from({length:P.teams},()=>[]),o=mix(g.map((_,i)=>i));mix(people()).forEach((x,i)=>g[o[i%P.teams]].push(x));P.squad=g;save();squad()};
 $('sback').onclick=()=>{S={view:'home'};show();scrollTo(0,0)};
-/* 最近一次新增的題目，之後補題時改這裡和按鈕文字 */
-const FRESH=Array.from({length:20},(_,i)=>'bgm'+(i+20));let only=false;
 function begin(){
-  const pool=only?mix(FRESH):deal(),n=only?FRESH.length-FRESH.length%share():per()*share();
+  const n=per()*share(),pool=deal();
   S={view:'play',teams:P.teams,buzz:P.teams>1&&P.mode==='buzz',limit:P.limit,list:pool.slice(0,n),rest:pool.slice(n),i:0,score:Array(P.teams).fill(0),log:[]};next();
 }
 function next(){
   if(S.i>=S.list.length){S.view='end';fx('end');return show()}
   S.cur=make(S.list[S.i]);S.done=null;S.shown=1;S.who=null;S.out=[];S.bad=[];S.left=S.limit;
   P.seen=[...P.seen.filter(x=>x!==S.cur.id),S.cur.id];
-  if(!only&&ids().every(x=>P.seen.includes(x)))P.seen=[S.cur.id];
+  if(ids().every(x=>P.seen.includes(x)))P.seen=[S.cur.id];
   save();show();$('qc').classList.remove('pop');void $('qc').offsetWidth;$('qc').classList.add('pop');scrollTo(0,0);
 }
 function finish(v,t){
@@ -498,7 +495,7 @@ function show(){
   clearInterval(tick);for(const v of['home','squad','play','end'])$(v).hidden=v!==S.view;
   ({home,squad,play,end})[S.view]();music();
 }
-const go=x=>{only=x;if(P.teams<2)return begin();S={view:'squad'};show();scrollTo(0,0)};$('start').onclick=()=>go(false);$('fresh').onclick=()=>go(true);$('ready').onclick=begin;$('again').onclick=begin;
+$('start').onclick=()=>{if(P.teams<2)return begin();S={view:'squad'};show();scrollTo(0,0)};$('ready').onclick=begin;$('again').onclick=begin;
 $('back').onclick=()=>{S={view:'home'};show();scrollTo(0,0)};
 $('quit').onclick=()=>{S.view=S.log.length?'end':'home';show();scrollTo(0,0)};
 $('swap').onclick=()=>{S.rest.push(S.list[S.i]);S.list[S.i]=S.rest.shift();next()};

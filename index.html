@@ -493,16 +493,18 @@ const URL_='https://yunaaac96.github.io/kirby-quiz/';
 function end(){
   const n=S.log.length,solo=S.teams===1,hit=S.log.filter(l=>l.ok).length,pct=Math.floor(hit/n*100),miss=S.log.filter(l=>!l.ok);
   const r=S.score.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s),m=Math.max(1,r[0].s),full=S.log.reduce((a,l)=>a+l.max,0);
+  /* 同分同名次 */
+  const place=x=>['冠軍','亞軍','季軍','第 4 名'][r.findIndex(y=>y.s===x.s)];
   const kinds=Object.keys(CATS).filter(c=>S.log.some(l=>l.c===c)),total=Object.values(CATS).reduce((a,c)=>a+c[2].length,0);
   const what=n===total?`全部 ${n} 題`:kinds.length===1?`${CATS[kinds[0]][0]} ${n} 題`:`隨機 ${n} 題`;
   const title=n>=10?RANKS.find(x=>pct>=x[0])[1]:'';
-  const win=solo?'':r[0].s===r[1].s?'平手！':`${TEAMS[r[0].i]}獲勝`;
+  const win=solo?'':r[0].s===r[1].s?`${r.filter(x=>x.s===r[0].s).length} 隊並列冠軍`:`${TEAMS[r[0].i]}獲勝`;
   $('et').textContent=solo?`答對率 ${pct}%`:win;
   $('rank').innerHTML=solo?`${title?`<h2 id="badge">稱號：${title}</h2>`:''}<div><p><span>答對</span><span>${hit} / ${n} 題</span></p><p><span>得分</span><span>${r[0].s} / ${full} 分</span></p></div>`
-    :r.map(x=>`<div><p><span>${TEAMS[x.i]}</span><span>${x.s} 分</span></p><i style="width:${Math.max(2,x.s/m*100)}%"></i></div>`).join('');
-  $('card').textContent=['🍓 草莓狂熱盃隨機挑戰',...(solo?[`${what}，答對 ${hit} 題（${pct}%）`,...(title?[`稱號：${title}`]:[])]:[`${S.teams} 隊${S.buzz?'搶答':'輪流'}賽，${what}：${win}`,...r.map(x=>`${TEAMS[x.i]} ${x.s} 分`)]),URL_].join('\n');
+    :r.map(x=>`<div><p><span>${place(x)}　${TEAMS[x.i]}</span><span>${x.s} 分</span></p><i style="width:${Math.max(2,x.s/m*100)}%"></i></div>`).join('');
+  $('card').textContent=['🍓 草莓狂熱盃隨機挑戰',...(solo?[`${what}，答對 ${hit} 題（${pct}%）`,...(title?[`稱號：${title}`]:[])]:[`${S.teams} 隊${S.buzz?'搶答':'輪流'}賽，${what}：${win}`,...r.map(x=>`${place(x)}　${TEAMS[x.i]} ${x.s} 分`)]),URL_].join('\n');
   $('card').hidden=true;$('said').textContent='';
-  draw({solo,what,title,pct,hit,n,win,rows:r.map(x=>[TEAMS[x.i],x.s,TC[x.i]])});
+  draw({solo,what,title,pct,hit,n,win,rows:r.map(x=>[TEAMS[x.i],x.s,TC[x.i],place(x)])});
   $('miss').innerHTML=miss.length?`<h2>${S.buzz?'沒有隊伍答對的題目':'答錯的題目'}</h2><ul>${miss.map(l=>`<li>${esc(l.q)}<br><b>${esc(l.a)}</b></li>`).join('')}</ul>`:'';
 }
 /* 成績圖：1080×1350，直接在瀏覽器裡畫，不會上傳 */
@@ -510,7 +512,7 @@ let shot=null,drawn=0;
 async function draw(d){
   const my=++drawn;shot=null;$('pic').hidden=$('hold').hidden=$('send').hidden=true;$('keep').disabled=true;
   try{
-    const F='Huninn,"Noto Sans TC",sans-serif',all='草莓狂熱盃隨機挑戰答對率稱號題第名分0123456789%/，：'+d.what+d.title+d.win+d.rows.map(x=>x[0]).join('');
+    const F='Huninn,"Noto Sans TC",sans-serif',all='草莓狂熱盃隨機挑戰答對率稱號題第名冠亞季軍並列隊分0123456789%/，：'+d.what+d.title+d.win+d.rows.map(x=>x[0]).join('');
     await Promise.race([Promise.all([document.fonts.load(`700 80px Huninn`,all),document.fonts.load('700 40px "Noto Sans TC"',all)]).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);
     const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;c.height=1350;
     const box=(X,Y,W,H,R,col)=>{x.fillStyle=col;x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.fill()};
@@ -526,7 +528,7 @@ async function draw(d){
       if(d.title){box(150,1010,780,136,40,'#cf1c42');text(d.title,540,1080,64,'#fff','center',700)}
     }else{
       text(d.win,540,605,68,'#cf1c42');text(d.what,540,680,38);
-      d.rows.forEach(([nm,s,col],i)=>{const y=735+i*114;box(120,y,840,98,30,col);text(nm,155,y+51,44,'#fff','left',560);text(`${s} 分`,925,y+51,44,'#fff','right',220)});
+      d.rows.forEach(([nm,s,col,pl],i)=>{const y=735+i*114;box(120,y,840,98,30,col);text(pl,155,y+51,40,'#fff','left',130);text(nm,305,y+51,42,'#fff','left',430);text(`${s} 分`,925,y+51,42,'#fff','right',180)});
     }
     text('yunaaac96.github.io/kirby-quiz',540,1280,42);
     const b=await new Promise((ok,no)=>c.toBlob(v=>v?ok(v):no(),'image/png'));
